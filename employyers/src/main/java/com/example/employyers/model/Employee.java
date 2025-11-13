@@ -1,26 +1,31 @@
 package com.example.employyers.model;
 
-public class Employee {
-    private static int idCounter = 1;
-    private int id;
+import org.apache.commons.lang3.StringUtils;
 
-    private String name;
+import static org.apache.commons.lang3.StringUtils.capitalize;
+
+public class Employee {
+    private final String firstName;
+    private final String lastName;
     private int department;
     private int salary;
 
-    public Employee(String name, int department, int salary) {
-        this.id = idCounter++;
-        this.name = name;
+    static int idCounter = 0;
+    private final int id;
+
+    public Employee(String firstName, String lastName, int department, int salary) {
+        this.firstName = capitalize(firstName.toLowerCase());
+        this.lastName = capitalize(lastName.toLowerCase());
         this.department = department;
         this.salary = salary;
+        this.id = ++idCounter;
     }
 
-    public int getId() {
-        return id;
+    public String getFirstName() {
+        return firstName;
     }
-
-    public String getName() {
-        return name;
+    public String getLastName() {
+        return lastName;
     }
 
     public int getDepartment() {
@@ -41,26 +46,28 @@ public class Employee {
 
     @Override
     public int hashCode() {
-        return 31 * name.hashCode() + department + salary + id;
+        int result = 31 * firstName.hashCode() + lastName.hashCode();
+        result = 31 * result + department + salary + id;
+        return result;
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj)
-            return true;
-        if (obj == null || getClass() != obj.getClass())
-            return false;
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
         Employee employee = (Employee) obj;
         return department == employee.department &&
                 salary == employee.salary &&
-                name.equals(employee.name);
+                firstName.equals(employee.firstName) &&
+                lastName.equals(employee.lastName);
     }
 
     @Override
     public String toString() {
         return "Employee{" +
                 "id=" + id +
-                ", name='" + name + '\'' +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
                 ", department=" + department +
                 ", salary=" + salary +
                 '}';
