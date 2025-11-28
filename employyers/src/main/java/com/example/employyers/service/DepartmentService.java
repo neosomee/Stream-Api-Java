@@ -34,18 +34,19 @@ public class DepartmentService {
     // все сотрудники группируются по отделам
     public Map<Integer, List<Employee>> groupEmployeesByDepartment() {
         return employeeService.getEmployees().values().stream()
-                .collect(Collectors.groupingBy(Employee::getDepartment));
+                .collect(Collectors.groupingBy(employee -> employee.getDepartment()));
     }
 
-    // сотрудники по конкретному отделу
+
     public List<Employee> getEmployeesByDepartment(Integer departmentId) {
         if (departmentId == null) {
             throw new IllegalArgumentException("departmentId должен быть задан для поиска по отделу");
         }
         return employeeService.getEmployees().values().stream()
-                .filter(employee -> employee.getDepartment() == departmentId)
+                .filter(employee -> employee.getDepartment() == departmentId.intValue())
                 .collect(Collectors.toList());
     }
+
 
 }
 

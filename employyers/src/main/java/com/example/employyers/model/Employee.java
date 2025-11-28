@@ -28,9 +28,10 @@ public class Employee {
         return lastName;
     }
 
-    public int getDepartment() {
-        return department;
+    public Integer getDepartment() {
+        return (Integer) department;
     }
+
 
     public void setDepartment(int department) {
         this.department = department;
